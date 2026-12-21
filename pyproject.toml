@@ -1,0 +1,26 @@
+[project]
+name = "verioptimize-core"
+version = "0.1.0"
+description = "Verifiable RL & Post-Training Systems Harness for Code Optimization"
+readme = "README.md"
+authors = [
+    { name = "Jerome Onwunalu", email = "jeronwunalu@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.5.0",
+    "transformers>=4.47.0",
+    "trl>=0.13.0",
+    "peft>=0.14.0",
+    "accelerate>=1.2.0",
+    "datasets>=3.2.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.11.2",
+]
+
+[project.scripts]
+verioptimize-core = "verioptimize_core:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
