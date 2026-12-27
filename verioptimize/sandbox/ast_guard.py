@@ -6,7 +6,7 @@ import ast
 FORBIDDEN_MODULES = {
     "os", "sys", "subprocess", "shutil", "socket", "urllib",
     "requests", "ctypes", "multiprocessing", "threading", "builtins",
-    "importlib", "pickle", "marshal", "inspect", "gc"
+    "importlib", "pickle", "marshal", "inspect", "gc", "sqlite"
 }
 
 FORBIDDEN_CALLS = {"eval", "exec", "compile", "open", "__import__", "getattr", "setattr"}
