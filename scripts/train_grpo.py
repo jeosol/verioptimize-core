@@ -50,9 +50,9 @@ def main():
         per_device_train_batch_size=2,
         gradient_accumulation_steps=4,
         num_generations=8,              # Group size G=8 per prompt
-        max_prompt_length=1024,
+#       max_prompt_length=1024,
         max_completion_length=1024,
-        num_train_epochs=3,
+        num_train_epochs=15,
         beta=0.04,                      # KL penalty against reference policy to prevent collapse
         bf16=True,
         logging_steps=1,
