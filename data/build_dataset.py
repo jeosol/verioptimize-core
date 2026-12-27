@@ -115,7 +115,7 @@ RAW_TASKS = [
     assert fn([-4, -2, -1, -5], 2) == -3
     assert fn([1, 2], 5) == 0
     arr = [i % 17 - 8 for i in range(3000)]
-    assert fn(arr, 400) == 24""",
+    assert fn(arr, 400) == 36""",
     },
     {
         "task_id": "opt_007_anagram_grouping",
@@ -203,9 +203,9 @@ RAW_TASKS = [
 
 def calibrate_task(task: dict, repeats: int = 15) -> float:
     ns: dict = {}
-    exec(task["slow_code"] + "\n" + task["test_harness"], ns)
-    fn = ns[task["func_name"]]
-    run_tests = ns["run_tests"]
+    exec(task["slow_code"] + "\n" + task["test_harness"], ns) # add the function and run_tests
+    fn = ns[task["func_name"]]  # retrieve the function object
+    run_tests = ns["run_tests"] # retrieve the test function
     run_tests(fn)  # Warmup
     timings = []
     for _ in range(repeats):
