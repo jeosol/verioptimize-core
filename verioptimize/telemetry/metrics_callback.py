@@ -94,14 +94,27 @@ class VeriOptimizeTelemetryCallback(TrainerCallback):
             )
 
             # Compute average token-level Shannon entropy across generated steps
+            #if gen_out.scores:
+            #    step_entropies = []
+            #    for logits in gen_out.scores:
+            #        probs = torch.softmax(logits.float(), dim=-1)
+            #        log_probs = torch.log_softmax(logits.float(), dim=-1)
+            #        ent = -(probs * log_probs).sum(dim=-1).mean().item()
+            #        step_entropies.append(ent)
+            #    token_entropies.append(statistics.mean(step_entropies))
+
             if gen_out.scores:
                 step_entropies = []
                 for logits in gen_out.scores:
-                    probs = torch.softmax(logits.float(), dim=-1)
-                    log_probs = torch.log_softmax(logits.float(), dim=-1)
-                    ent = -(probs * log_probs).sum(dim=-1).mean().item()
+                    logits_f32 = logits.float()
+                    probs = torch.softmax(logits_f32, dim=-1)
+                    log_probs = torch.log_softmax(logits_f32, dim=-1)
+                    # Avoid 0.0 * (-inf) = NaN for tokens masked out by top_p
+                    p_log_p = torch.where(probs > 0, probs * log_probs, torch.zeros_like(probs))
+                    ent = -p_log_p.sum(dim=-1).mean().item()
                     step_entropies.append(ent)
                 token_entropies.append(statistics.mean(step_entropies))
+
 
             passed_in_group = 0
             for seq in gen_out.sequences:
