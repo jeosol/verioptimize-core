@@ -89,6 +89,7 @@ def main():
         system_prompt=SYSTEM_PROMPT,
         log_path=args.log,
         num_samples=args.samples,
+        eval_every_steps=5,
     )
     step0_metrics = callback.evaluate_model(model, step=0)
     with Path(args.log).open("w", encoding="utf-8") as f:
