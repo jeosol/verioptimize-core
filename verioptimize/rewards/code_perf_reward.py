@@ -31,6 +31,6 @@ def correctness_and_speed_reward(
             rewards.append(0.0)
         else:
             # Base 1.0 for passing all deterministic tests + up to +1.5 for verified speedup
-            speed_bonus = max(0.0, min(3.0, math.log2(max(res.speedup_ratio, 1.0))))
+            speed_bonus = max(0.0, min(4.0, math.log2(max(res.speedup_ratio, 1.0))))
             rewards.append(1.0 + speed_bonus)
     return rewards
